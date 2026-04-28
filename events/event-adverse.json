@@ -1,0 +1,23 @@
+{
+  "sampleId": "SAMP-20099",
+  "participantId": "PART-10077",
+  "trialId": "TRIAL-BIO-2024",
+  "sampleType": "BLOOD",
+  "collectionDate": "2026-04-25T11:00:00Z",
+  "investigatorId": "PI-00789",
+  "reportedSymptoms": ["chest pain", "shortness of breath", "fever"],
+  "hospitalizationFlag": true,
+  "participant": {
+    "participantId": "PART-10077",
+    "age": 61,
+    "hasContraindication": false,
+    "currentlyEnrolledInOtherTrial": false,
+    "consentSigned": true
+  },
+  "biomarkers": {
+    "proteinLevel": 310,
+    "cellCount": 800,
+    "pH": 6.7,
+    "geneExpressionVariance": 0.95
+  }
+}

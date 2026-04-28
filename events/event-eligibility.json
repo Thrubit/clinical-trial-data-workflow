@@ -1,0 +1,23 @@
+{
+  "sampleId": "SAMP-20050",
+  "participantId": "PART-10055",
+  "trialId": "TRIAL-BIO-2024",
+  "sampleType": "BLOOD",
+  "collectionDate": "2026-04-25T10:00:00Z",
+  "investigatorId": "PI-00789",
+  "reportedSymptoms": [],
+  "hospitalizationFlag": false,
+  "participant": {
+    "participantId": "PART-10055",
+    "age": 45,
+    "hasContraindication": false,
+    "currentlyEnrolledInOtherTrial": false,
+    "consentSigned": true
+  },
+  "biomarkers": {
+    "proteinLevel": 140,
+    "cellCount": 4800,
+    "pH": 7.38,
+    "geneExpressionVariance": 0.51
+  }
+}

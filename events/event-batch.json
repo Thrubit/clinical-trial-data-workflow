@@ -1,0 +1,73 @@
+{
+  "samples": [
+    {
+      "sampleId": "SAMP-20001",
+      "participantId": "PART-10042",
+      "trialId": "TRIAL-BIO-2024",
+      "sampleType": "BLOOD",
+      "collectionDate": "2026-04-25T08:30:00Z",
+      "investigatorId": "PI-00789",
+      "reportedSymptoms": [],
+      "hospitalizationFlag": false,
+      "participant": {
+        "participantId": "PART-10042",
+        "age": 34,
+        "hasContraindication": false,
+        "currentlyEnrolledInOtherTrial": false,
+        "consentSigned": true
+      },
+      "biomarkers": {
+        "proteinLevel": 120,
+        "cellCount": 5400,
+        "pH": 7.35,
+        "geneExpressionVariance": 0.42
+      }
+    },
+    {
+      "sampleId": "SAMP-20002",
+      "participantId": "PART-10043",
+      "trialId": "TRIAL-BIO-2024",
+      "sampleType": "TISSUE",
+      "collectionDate": "2026-04-25T09:00:00Z",
+      "investigatorId": "PI-00789",
+      "reportedSymptoms": ["fatigue", "nausea"],
+      "hospitalizationFlag": false,
+      "participant": {
+        "participantId": "PART-10043",
+        "age": 52,
+        "hasContraindication": true,
+        "currentlyEnrolledInOtherTrial": false,
+        "consentSigned": true
+      },
+      "biomarkers": {
+        "proteinLevel": 250,
+        "cellCount": 3100,
+        "pH": 7.1,
+        "geneExpressionVariance": 0.91
+      }
+    },
+    {
+      "sampleId": "SAMP-20003",
+      "participantId": "PART-10044",
+      "trialId": "TRIAL-BIO-2024",
+      "sampleType": "SALIVA",
+      "collectionDate": "2026-04-25T09:15:00Z",
+      "investigatorId": "PI-00789",
+      "reportedSymptoms": [],
+      "hospitalizationFlag": false,
+      "participant": {
+        "participantId": "PART-10044",
+        "age": 29,
+        "hasContraindication": false,
+        "currentlyEnrolledInOtherTrial": false,
+        "consentSigned": true
+      },
+      "biomarkers": {
+        "proteinLevel": 95,
+        "cellCount": 6200,
+        "pH": 7.42,
+        "geneExpressionVariance": 0.28
+      }
+    }
+  ]
+}

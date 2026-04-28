@@ -1,0 +1,88 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Thrubit Clinical Trial Data Workflow Sample
+
+Resources:
+  ValidateSampleFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: lambdas/
+      Handler: validate-sample.handler
+      Runtime: nodejs18.x
+      Timeout: 10
+
+  CheckParticipantEligibilityFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: lambdas/
+      Handler: check-participant-eligibility.handler
+      Runtime: nodejs18.x
+      Timeout: 10
+
+  AnalyzeBiomarkersFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: lambdas/
+      Handler: analyze-biomarkers.handler
+      Runtime: nodejs18.x
+      Timeout: 10
+
+  DetectAdverseEventFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: lambdas/
+      Handler: detect-adverse-event.handler
+      Runtime: nodejs18.x
+      Timeout: 10
+
+  GenerateReportFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: lambdas/
+      Handler: generate-report.handler
+      Runtime: nodejs18.x
+      Timeout: 10
+
+  NotifyInvestigatorFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: lambdas/
+      Handler: notify-investigator.handler
+      Runtime: nodejs18.x
+      Timeout: 10
+
+  RejectSampleFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: lambdas/
+      Handler: reject-sample.handler
+      Runtime: nodejs18.x
+      Timeout: 10
+
+  ClinicalTrialPipeline:
+    Type: AWS::Serverless::StateMachine
+    Properties:
+      Name: ClinicalTrialPipeline
+      Description: This workflow models a complete end-to-end clinical trial data pipeline using AWS Step Functions. It validates incoming biological samples, confirms participant eligibility, runs biomarker analysis, screens for adverse events, generates a clinical report, and notifies the principal investigator.
+      DefinitionUri: statemachines/clinical-trial-pipeline.asl.json
+
+  BulkSampleProcessing:
+    Type: AWS::Serverless::StateMachine
+    Properties:
+      Name: BulkSampleProcessing
+      Description: This workflow processes a batch of biological samples concurrently using a Map state, with a maximum concurrency of 3. Each sample in the batch is independently validated and screened for eligibility and biomarker anomalies in parallel branches before being accepted or rejected.
+      DefinitionUri: statemachines/bulk-sample-processing.asl.json
+
+  AdverseEventReporting:
+    Type: AWS::Serverless::StateMachine
+    Properties:
+      Name: AdverseEventReporting
+      Description: This workflow handles the detection and escalation of adverse events in a clinical trial. It validates the sample, enforces a brief Wait to allow upstream systems to settle, then runs concurrent safety and eligibility checks using a Parallel state before notifying investigators or triggering a critical alert.
+      DefinitionUri: statemachines/adverse-event-reporting.asl.json
+
+  ExpressEligibilityCheck:
+    Type: AWS::Serverless::StateMachine
+    Properties:
+      Name: ExpressEligibilityCheck
+      Description: This workflow provides a low-latency express path for participant eligibility screening. It immediately checks eligibility on the incoming request and, if cleared, runs a preliminary biomarker scan, then applies a brief Wait to allow the result to propagate to downstream reporting systems before completing with a Succeed or Fail terminal state.
+      DefinitionUri: statemachines/express-eligibility-check.asl.json
